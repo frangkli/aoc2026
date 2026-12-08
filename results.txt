@@ -1,0 +1,20 @@
+# Benchmarks
+
+## Day 0
+
+Baseline:
+
+days         fastest       │ slowest       │ median        │ mean          │ samples │ iters
+╰─ day01                   │               │               │               │         │
+   ├─ parse  13.33 µs      │ 15.29 µs      │ 13.37 µs      │ 13.46 µs      │ 100     │ 100
+   ├─ part1  968.4 ns      │ 1.093 µs      │ 989.2 ns      │ 990.8 ns      │ 100     │ 400
+   ╰─ part2  702.8 ns      │ 739.3 ns      │ 713.2 ns      │ 713.2 ns      │ 100     │ 800
+
+Optimized:
+
+days         fastest       │ slowest       │ median        │ mean          │ samples │ iters
+╰─ day01                   │               │               │               │         │
+   ├─ parse  4.415 µs      │ 16.37 µs      │ 4.416 µs      │ 4.597 µs      │ 100     │ 100
+   ├─ part1  910.8 ns      │ 942.2 ns      │ 916.1 ns      │ 917.3 ns      │ 100     │ 800
+   ╰─ part2  874.4 ns      │ 4.208 µs      │ 916.4 ns      │ 989.5 ns      │ 100     │ 100
+

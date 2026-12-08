@@ -1,12 +1,19 @@
-use std::{cmp::Reverse, convert::identity, num::NonZeroU32};
+use std::{cmp::Reverse, convert::identity, num::NonZeroU16};
 
 use crate::Day;
 
-const ID_LIMIT: usize = 1000;
+const ID_LIMIT: usize = 1024;
+const _: () = assert!(
+    ID_LIMIT.is_power_of_two(),
+    "ID_LIMIT must be a power of two for the index mask"
+);
+const _: () = assert!(ID_LIMIT <= u16::MAX as usize + 1, "values must fit in u16");
 
 pub struct Day01;
 
-pub struct Counts([u32; ID_LIMIT]);
+// Optimization 1:
+// Use u16 instead of u32 for narrower number type, safe with input <= 65,535 lines
+pub struct Counts([u16; ID_LIMIT]);
 
 impl Day for Day01 {
     const DAY: u8 = 1;
@@ -15,14 +22,20 @@ impl Day for Day01 {
 
     fn parse(input: &str) -> Counts {
         let mut counts = [0; ID_LIMIT];
-        for line in input.lines() {
-            let n: usize = line
-                .parse()
-                .unwrap_or_else(|e| panic!("bad line {line:?}: {e}"));
-            let slot = counts
-                .get_mut(n)
-                .unwrap_or_else(|| panic!("value {n} out of range 0..{ID_LIMIT}"));
-            *slot += 1;
+
+        // Optimization 2:
+        // Replace lines() + str::parse with manual as_bytes() loop
+        let mut curr = 0u16;
+        for byte in input.as_bytes() {
+            if *byte == b'\n' {
+                // Optimization 3:
+                // Mask the index into 0..ID_LIMIT so compiler can drop the bounds
+                // check without unsafe. Out-of-range IDs wrap instead of panicking.
+                counts[usize::from(curr) & (ID_LIMIT - 1)] += 1;
+                curr = 0;
+                continue;
+            }
+            curr = curr * 10 + u16::from(*byte - b'0');
         }
         Counts(counts)
     }
@@ -36,15 +49,14 @@ impl Day for Day01 {
     }
 }
 
-fn product_of_top3<K: Ord>(counts: &Counts, key: impl Fn(NonZeroU32) -> K) -> u64 {
-    let mut top3: [Option<(NonZeroU32, u16)>; 3] = [None; 3];
+// Optimization 4:
+// use NonZeroU16 for niche layout to shrink option tuple from 6 bytes to 4 bytes
+fn product_of_top3<K: Ord>(counts: &Counts, key: impl Fn(NonZeroU16) -> K) -> u64 {
+    let mut top3: [Option<(NonZeroU16, u16)>; 3] = [None; 3];
 
-    const {
-        assert!(ID_LIMIT <= u16::MAX as usize + 1, "values must fit in u16");
-    }
     for (v, c) in (0u16..)
         .zip(&counts.0)
-        .filter_map(|(v, &c)| NonZeroU32::new(c).map(|c| (v, c)))
+        .filter_map(|(v, &c)| NonZeroU16::new(c).map(|c| (v, c)))
     {
         let k = key(c);
         if let Some(i) = top3
