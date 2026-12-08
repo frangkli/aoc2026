@@ -18,3 +18,11 @@ days         fastest       │ slowest       │ median        │ mean         
    ├─ part1  910.8 ns      │ 942.2 ns      │ 916.1 ns      │ 917.3 ns      │ 100     │ 800
    ╰─ part2  874.4 ns      │ 4.208 µs      │ 916.4 ns      │ 989.5 ns      │ 100     │ 100
 
+Even more optimized:
+
+days         fastest       │ slowest       │ median        │ mean          │ samples │ iters
+╰─ day01                   │               │               │               │         │
+   ├─ parse  2.103 µs      │ 2.353 µs      │ 2.207 µs      │ 2.176 µs      │ 100     │ 200
+   ├─ part1  598.3 ns      │ 629.6 ns      │ 603.6 ns      │ 607 ns        │ 100     │ 800
+   ╰─ part2  671.3 ns      │ 697.3 ns      │ 681.6 ns      │ 681.4 ns      │ 100     │ 800
+
