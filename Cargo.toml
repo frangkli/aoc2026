@@ -3,12 +3,21 @@ name = "aoc2026"
 version = "0.1.0"
 edition = "2024"
 
+[[bench]]
+harness = false
+name = "days"
+
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
+
+[dev-dependencies]
+divan = "0.1.21"
 
 [lints.clippy]
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
 nursery = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 

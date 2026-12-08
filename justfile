@@ -21,3 +21,8 @@ check:
   cargo clippy --all-targets -- -D warnings
   cargo test
 
+bench day:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  DAY_PAD=$(printf "%02d" "$((10#{{day}}))")
+  cargo bench --bench days -- "day${DAY_PAD}"

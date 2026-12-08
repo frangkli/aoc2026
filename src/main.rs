@@ -1,11 +1,9 @@
 use std::{
-    fs,
-    path::Path,
     process::ExitCode,
     time::{Duration, Instant},
 };
 
-use aoc2026::{Day, MAX_DAY, days::day01::Day01};
+use aoc2026::{Day, MAX_DAY, days::day01::Day01, input_path, load_input};
 use clap::Parser;
 
 /// Advent of code solution executor
@@ -41,17 +39,16 @@ fn run<D: Day>(input: &str) {
 
 fn execute<D: Day>() -> ExitCode {
     const { assert!(1 <= D::DAY && D::DAY <= MAX_DAY, "Invalid day") };
-    let input_path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("inputs")
-        .join(format!("day{:02}_input_large.txt", D::DAY));
-    let input = match fs::read_to_string(&input_path) {
+
+    let input = match load_input::<D>() {
         Ok(input) => input,
         Err(err) => {
-            eprintln!("Could not read {}: {err}", input_path.display());
+            eprintln!("Could not read {}: {err}", input_path::<D>().display());
             return ExitCode::FAILURE;
         }
     };
     run::<D>(&input);
+
     ExitCode::SUCCESS
 }
 
